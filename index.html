@@ -16,6 +16,8 @@
   --f-display:"Archivo","Noto Sans KR",system-ui,sans-serif;
   --f-body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  /* 좌우 여백: 휴대폰 20px → 넓은 화면 72px까지 화면 폭에 비례. 본문 최대 폭(1168px)은 그대로 */
+  --gutter:clamp(20px,5vw,72px);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#141413; --surface:#1C1C1A; --ink:#F1F0EA; --muted:#A3A198; --line:#2E2D29;
@@ -31,7 +33,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);fo
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--night)}
 img{max-width:100%}
 [hidden]{display:none!important}
-.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:calc(1168px + var(--gutter)*2);margin:0 auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
 h1,h2,h3,h4{margin:0;text-wrap:balance;letter-spacing:-.02em}
 p{margin:0}
 a{color:inherit}
