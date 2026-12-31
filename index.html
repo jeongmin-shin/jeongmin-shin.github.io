@@ -779,8 +779,9 @@ footer .mail:hover,footer .mail.lit{color:var(--yellow)}
 
   /* prototype */
   var lines=function(n){var o='';for(var i=0;i<n;i++)o+='<div class="gl '+(i%3==2?'s':(i%2?'m':''))+'"></div>';return o};
-  /* n 이름, f 팔로잉 여부, c 프로필 색(별점 막대의 프로필과 맞춤), k 별점(기본 5) */
-  var rv=function(n,f,c,k){k=k||5;return '<div class="rv"><div class="who"><i'+(c?' style="background:'+c+'"':'')+'></i>'+n+(f?' <em>팔로잉</em>':'')+'</div><div class="stars">'+'★★★★★'.slice(0,k)+(k<5?'<span style="color:#ddd">'+'★★★★★'.slice(k)+'</span>':'')+'</div><p>흥미진진. 영상으로 옮겨도 장면이 선명하게 그려질 이야기.</p></div>'};
+  /* 02 AS-IS 리뷰 한 줄: n 이름, src 프로필 사진, t 리뷰 문구 (사진·문구는 TO-BE의 같은 사람과 같게) */
+  var rv=function(n,src,t){return '<div class="rv"><div class="who"><i style="background:url('+src+') center/cover"></i>'+n+'</div><div class="stars">★★★★★</div><p>'+t+'</p></div>'};
+  var T1='흥미진진. 영화나 드라마로 옮겨도 장면이 선명하게 그려질 이야기.',T2='SF 잘 안 읽는데도 술술 읽혔어요.';
   var cover=function(c,t){return '<div><div class="bk" style="background:'+c+'"></div><div class="bk-t">'+t+'</div></div>'};
   /* Figma 13의 실제 책 표지와 읽은 정도(검은 막대) */
   var book=function(src,t,a,pct){return '<div><img class="bk-img" src="assets/app/'+src+'" alt="'+t+' 표지">'+(pct?'<div class="bk-prog"><i style="width:'+pct+'%"></i></div>':'<div class="bk-prog" style="background:transparent"></div>')+'<div class="bk-t">'+t+'</div><div class="bk-a">'+a+'</div></div>'};
@@ -808,9 +809,9 @@ footer .mail:hover,footer .mail.lit{color:var(--yellow)}
     .map(function(r){return '<div><span>'+r[0]+'</span><i><u style="width:'+(r[1]/81.708*100).toFixed(1)+'%"></u></i>'+ic(r[2],32.69,9.043)+'<em>+5</em>'+ic('assets/app/rv-chev.svg',2.087,4.174)+'</div>'}).join('')+'</div></div>';
   var rtCard=function(n,src,like,t){return '<div class="rvt-card"><div class="rvt-who">'+ic(src,15.3,15.3)+n+'<span class="rvt-like">'+ic('assets/app/rv-heart-s.svg',6,6)+like+'</span></div>'+five(STAR,7.778,-1.5)+'<p>'+t+'</p></div>'};
   var rtList='<div class="rvt-h"><b>팔로우한 사람의 리뷰 <small>3</small></b><span>더보기'+ic('assets/app/rv-chev.svg',2,4)+'</span></div>'+
-    '<div class="rvt-cards" tabindex="0" role="group" aria-label="팔로우한 사람의 리뷰, 옆으로 넘겨 보기">'+rtCard('이재훈','assets/app/rv-jaehun.png',22,'흥미진진. 영화나 드라마로 옮겨도 장면이 선명하게 그려질 이야기.')+rtCard('정하연','assets/app/rv-hayeon.png',31,'설정이 독특해서 첫 장부터 몰입했어요.')+'</div>'+
+    '<div class="rvt-cards" tabindex="0" role="group" aria-label="팔로우한 사람의 리뷰, 옆으로 넘겨 보기">'+rtCard('이재훈','assets/app/rv-jaehun.png',22,T1)+rtCard('정하연','assets/app/rv-hayeon.png',31,'설정이 독특해서 첫 장부터 몰입했어요.')+'</div>'+
     '<div class="rvt-sep"></div><div class="rvt-h all"><b>전체 리뷰 <small>485</small></b><span>'+ic('assets/app/rv-sort.svg',6.354,6.707)+'최신순<span class="rvt-tri">'+ic('assets/app/rv-tri.svg',3.464,3.75)+'</span></span></div>'+
-    '<div class="rvt-item"><div class="rvt-who">'+ic('assets/app/rv-haneul.png',16.685,16.685)+'김하늘<span class="rvt-dots">'+ic('assets/app/rv-more.svg',1.564,8.408)+'</span></div><div class="rvt-date">'+five(STAR,10.559,-1.32)+'2023.03.14</div><p>SF 잘 안 읽는데도 술술 읽혔어요.</p><span class="rvt-pill">'+ic('assets/app/rv-heart.svg',8.213,8.213)+'좋아요 <b>22</b></span></div>';
+    '<div class="rvt-item"><div class="rvt-who">'+ic('assets/app/rv-haneul.png',16.685,16.685)+'김하늘<span class="rvt-dots">'+ic('assets/app/rv-more.svg',1.564,8.408)+'</span></div><div class="rvt-date">'+five(STAR,10.559,-1.32)+'2023.03.14</div><p>'+T2+'</p><span class="rvt-pill">'+ic('assets/app/rv-heart.svg',8.213,8.213)+'좋아요 <b>22</b></span></div>';
   /* 모서리를 둥글린 별: 같은 색 굵은 외곽선 + 둥근 이음 */
   var star='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.5l-5.4 2.9 1.2-5.9-4.4-4.1 6-.7z" fill="#D9D9D9" stroke="#D9D9D9" stroke-width="2.4" stroke-linejoin="round"/></svg>';
   var S=[
@@ -823,7 +824,7 @@ footer .mail:hover,footer .mail.lit{color:var(--yellow)}
         '<div class="sep"></div><b class="sh">책 소개</b><p class="ex">전 세계에 『수확자』 돌풍을 일으킨 최고의 SF 화제작!<br><br>북미에서만 200만 부 넘게 팔리며 전 세계에 팬덤을 양산한 『수확자』 시리즈가 드디어 한국에 상륙했다! 전미 도서상 수상 작가이자 전작 『드라이』로 한국 독자의 뜨거운 사랑을 받기도 했던 닐 셔스터먼은 수많은 문학상에 이름을 올릴 뿐 아니라 출간 즉시 폭발적인 호응을 얻는 단골 베스트셀러 소설가다.</p>',
      wa:'책 제목, 목차, 저자 소개, 서평이 같은 무게로 나열되어 무엇을 보고 골라야 할지 기준이 없습니다.',
      wt:'가장 많이 밑줄 친 문장을 먼저 보여 주어, 읽기 전에 책의 핵심을 짧게 경험하게 합니다.'},
-    {as:tabs2+'<div class="rv-sum"><b>한 줄 리뷰 485</b><span>›</span></div><div class="rating2"><div class="avg"><b>4.5</b><span class="stars">★★★★★</span></div>'+barsPlain+'</div><div class="rate-me"><span class="rstars">'+star+star+star+star+star+'</span><div class="ask">이 책은 어떠셨나요? 별점을 남겨주세요</div></div>'+rv('이재훈')+rv('김하늘'),
+    {as:tabs2+'<div class="rv-sum"><b>한 줄 리뷰 485</b><span>›</span></div><div class="rating2"><div class="avg"><b>4.5</b><span class="stars">★★★★★</span></div>'+barsPlain+'</div><div class="rate-me"><span class="rstars">'+star+star+star+star+star+'</span><div class="ask">이 책은 어떠셨나요? 별점을 남겨주세요</div></div>'+rv('이재훈','assets/app/rv-jaehun.png',T1)+rv('김하늘','assets/app/rv-haneul.png',T2),
      to:'<div class="rvt">'+rtTop+'<div class="rvt-write">'+ic('assets/app/rv-pencil.svg',4,4)+'<span>이미 읽었다면 리뷰 남기기</span>'+ic('assets/app/rv-chev-thin.svg',2.03,3.354)+'</div>'+rtList+'</div>',
      to2:'<div class="rvt">'+rtTop+'<div class="rvt-rate">'+five('assets/app/rv-star-empty.svg',22)+'<span>이 책은 어떠셨나요? 별점을 남겨주세요</span></div>'+rtList+'</div>',
      wa:'리뷰 작성 영역이 커서 리뷰가 적게 보입니다. 팔로우한 사람의 리뷰도 찾기 어렵습니다.',
